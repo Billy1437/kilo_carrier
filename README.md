@@ -43,6 +43,8 @@ Trips auto-expire after their travel date (filtered by `expiresAt > now()`).
 
 ## Architecture notes
 
+A trip starts in the [listing form](./src/components/trip-form.tsx). The [validation schema](./src/lib/trip-schema.ts) checks the inputs, and [server actions](./src/app/post/actions.ts) save changes and invalidate cached listings. The [trip helpers](./src/lib/trips.ts) calculate expiry from the travel date and build direct contact links.
+
 - **DB access is Prisma only** (`src/lib/prisma.ts`); reads in Server Components, writes in Server Actions.
 - **Auth is Supabase**; `src/proxy.ts` guards `/post` and `/my-trips`.
 - Prisma connects through the pooler as the `postgres` role, which **bypasses RLS** — so ownership is enforced in server actions (the session user must own a trip to edit/delete it).
